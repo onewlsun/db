@@ -1,0 +1,32 @@
+{% if perms.posts.change_post %}
+    <a href="{% url 'post_edit' post.pk %}">Редактировать</a>
+{% endif %}
+{% if perms.posts.delete_post %}
+    <a href="{% url 'post_delete' post.pk %}">Удалить</a>
+{% endif %}
+<h2>{{ post.title }}</h2>
+<p>{{ post.content }}</p>
+
+{% if post.image %}
+    <img src="{{ post.image.url }}" width="300">
+{% else %}
+    <p>Изображение отсутствует</p>
+{% endif %}
+
+<p>Автор: {{ post.author.username }}</p>
+<p>Дата: {{ post.created_at }}</p>
+
+{% csrf_token %}
+{% if user.is_authenticated %}
+<button id="like-btn" data-url="{% url 'post_like' post.pk %}">
+    {% if user in post.likes.all %}
+        ❤️ Уже лайк
+    {% else %}
+        🤍 Лайк
+    {% endif %}
+</button>
+<span id="likes-count">{{ post.likes.count }}</span>
+<script src="{% static 'js/main.js' %}"></script>
+{% else %}
+<p>Войдите, чтобы поставить лайк</p>
+{% endif %}

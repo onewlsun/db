@@ -1,0 +1,15 @@
+<h1>Список постов</h1>
+
+{% for post in posts %}
+    <div style="border:1px solid #ccc; margin:10px; padding:10px;">
+        <h2>{{ post.title }}</h2>
+        <p>{{ post.content }}</p>
+        {% if post.image %}
+            <img src="{{ post.image.url }}" width="300">
+        {% endif %}
+    </div>
+{% empty %}
+    <p>Постов нет</p>
+{% endfor %}
+
+<a href="{% url 'post_create' %}">Создать новый пост</a>

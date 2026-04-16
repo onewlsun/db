@@ -1,0 +1,11 @@
+<h1>{{ post.title }}</h1>
+<p>{{ post.content }}</p>
+<p>Автор: {{ post.author.username }}</p>
+<p>Дата: {{ post.created_at }}</p>
+<p>Статус: {{ post.status }}</p>
+
+{% if post.image %}
+<img src="{{ post.image.url }}" width="300">
+{% else %}
+<p>Изображение отсутствует</p>
+{% endif %}

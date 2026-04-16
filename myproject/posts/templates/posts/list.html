@@ -1,0 +1,27 @@
+<h1>Публикации</h1>
+
+{% for post in posts %}
+<div>
+    <h2>{{ post.title }}</h2>
+    <p>{{ post.short_description }}</p>
+
+    {% if post.image %}
+        <img src="{{ post.image.url }}" width="200">
+    {% endif %}
+
+    <a href="{% url 'post_detail' post.id %}">Подробнее</a>
+
+    {% if perms.posts.change_post %}
+        <a href="{% url 'post_edit' post.id %}">Редактировать</a>
+    {% endif %}
+    {% if perms.posts.delete_post %}
+        <a href="{% url 'post_delete' post.id %}">Удалить</a>
+    {% endif %}
+</div>
+{% empty %}
+<p>Постов пока нет.</p>
+{% endfor %}
+
+{% if perms.posts.add_post %}
+<a href="{% url 'app_name:post_create' %}">Создать пост</a>
+{% endif %}
